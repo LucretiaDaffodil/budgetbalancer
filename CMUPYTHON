@@ -1,0 +1,42 @@
+background = Group(
+    Rect(0,0,400,400),
+    Rect(0,0,400,75, fill = 'darkGreen'),
+    Label("Budget Balancer", 200, 35, size = 35, font = 'grenze', fill = 'ivory')
+    )
+
+budget = int(app.getTextInput(''))
+
+Label('your budget = $', 150,140, size = 30, font = 'grenze', fill = "ivory")
+money = Label(budget,270,140,size = 30, font = 'grenze', fill = 'ivory')
+
+Adding = Group(
+    Rect(40,200, 325,80, fill = 'forestGreen'),
+    Label("Add income", 200,240, size = 30, font = 'grenze', fill = 'ivory')
+    )
+Subtracting = Group(
+    Rect(40,300,325, 80, fill = 'forestGreen'),
+    Label("Subtract expense", 200, 340, size = 30, font = 'grenze', fill = 'ivory')
+    )    
+def sadmessage():
+    Label("due to bad budgeting,",200,120, size = 35, font = 'grenze', fill = 'ivory')
+def frownyFace(): 
+    Label(":(", 200, 280, size = 45, font = 'grenze', fill = 'ivory')
+def onMousePress(mouseX, mouseY):
+    global budget
+    while budget >= 0:
+        if Adding.hits(mouseX, mouseY):
+            income = int(app.getTextInput(''))
+            budget += income
+            money.value = budget
+            break
+        if Subtracting.hits(mouseX, mouseY):
+            expense = int(app.getTextInput(''))
+            budget -= expense
+            money.value = budget
+            break
+    if budget <= 0:
+        Rect(0,0,400,400, fill = 'darkRed')
+        Label("you are out of money", 200, 200, size = 50, font = 'grenze', fill = 'ivory')
+        frownyFace()
+        sadmessage()
+    
